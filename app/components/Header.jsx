@@ -72,10 +72,6 @@ const Header = () => (
                     sizes='(min-width: 1024px) 384px, 90vw'
                     className='relative w-full h-auto rounded-[2rem] border border-ink dark:border-white/20 object-cover'
                 />
-                <div className='absolute -left-6 bottom-8 bg-white dark:bg-ink-soft border border-gray-200 dark:border-ink-line rounded-2xl px-4 py-3 shadow-lg'>
-                    <p className='text-xs text-gray-500 dark:text-white/60'>Currently</p>
-                    <p className='text-sm font-medium text-ink dark:text-white'>Flutter Developer @ Middleman</p>
-                </div>
             </motion.div>
         </div>
     </section>
