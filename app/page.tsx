@@ -1,24 +1,15 @@
-'use client';
-import Navbar from "./components/Navbar";
 import Header from "./components/Header";
-import About from "./components/About";
+import { FeaturedProjects } from "./components/Projects";
 import Services from "./components/Services";
-import Work from "./components/work";
 import Socials from "./components/Socials";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Navbar />
       <Header />
-      <About />
+      <FeaturedProjects />
       <Services />
-      <Work />
       <Socials />
-      <Contact />
-      <Footer />
     </>
   );
 }

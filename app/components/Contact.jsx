@@ -1,84 +1,132 @@
+'use client'
 import React, { useState } from 'react'
-import { assets } from '@/assets/assets'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { contactInfo, profile } from '@/assets/data'
+import { IconArrowRight, IconCheck, IconCopy, IconMail, IconPin } from '@/assets/icons'
+import { socials } from './Footer'
+import { PageHero, Reveal, Section, cardBase } from './ui'
 
-const Contact = () => {
-    const [result, setResult] = useState("");
+const inputClass =
+    'w-full px-4 py-3 outline-none rounded-xl border border-gray-300 dark:border-ink-line bg-white dark:bg-dark-hover text-ink dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/40 focus:border-ink dark:focus:border-white focus:ring-2 focus:ring-accent/60 duration-300'
+
+const ContactForm = () => {
+    const [status, setStatus] = useState({ state: 'idle', message: '' })
 
     const onSubmit = async (event) => {
-        event.preventDefault();
-        setResult("Sending...");
+        event.preventDefault()
+        const form = event.currentTarget
+        setStatus({ state: 'sending', message: '' })
 
-        const formData = new FormData(event.target);
-        formData.append("access_key", "3a3df39a-d6a8-4837-abf1-a7208b6f5f46");
+        const formData = new FormData(form)
+        formData.append('access_key', contactInfo.web3formsKey)
+        formData.append('subject', `New portfolio message from ${formData.get('name')}`)
 
         try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                body: formData
-            });
-
-            const data = await response.json();
-
+            const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData })
+            const data = await response.json()
             if (data.success) {
-                setResult("Message sent successfully!");
-                event.target.reset();
+                setStatus({ state: 'success', message: 'Thanks! Your message was sent. I’ll reply within a day or two.' })
+                form.reset()
             } else {
-                console.error("Web3Forms error:", data);
-                setResult(data.message || "Something went wrong.");
+                setStatus({ state: 'error', message: data.message || 'Something went wrong. Please try again or email me directly.' })
             }
-        } catch (error) {
-            console.error(error);
-            setResult("Network error — please try again.");
+        } catch {
+            setStatus({ state: 'error', message: 'Network error. Please try again or email me directly.' })
         }
-    };
+    }
+
+    const statusColor = { success: 'text-green-700 dark:text-green-400', error: 'text-red-600 dark:text-red-400' }[status.state]
+
     return (
-        <motion.div
-            id='contact'
-            className='w-full px-[12%] py-10 scroll-mt-20 relative'
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-        >
-            <div className='absolute inset-0 bg-[url("/footer-bg-color.png")] bg-no-repeat bg-[length:90%_auto] bg-center dark:hidden -z-10' />
-            <motion.h4
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className='text-center mb-2 text-lg font-ovo'> Connect with me</motion.h4>
-            <motion.h2
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className='text-center text-5xl font-ovo'>Get in touch</motion.h2>
+        <form onSubmit={onSubmit} className={`${cardBase} p-6 sm:p-10`}>
+            <h2 className='font-ovo text-3xl text-ink dark:text-white mb-8'>Send a message</h2>
+            <div className='grid sm:grid-cols-2 gap-5 mb-5'>
+                <label className='block'>
+                    <span className='block text-sm font-medium text-ink dark:text-white mb-1.5'>Name</span>
+                    <input type='text' name='name' autoComplete='name' placeholder='Your name' required className={inputClass} />
+                </label>
+                <label className='block'>
+                    <span className='block text-sm font-medium text-ink dark:text-white mb-1.5'>Email</span>
+                    <input type='email' name='email' autoComplete='email' placeholder='you@company.com' required className={inputClass} />
+                </label>
+            </div>
+            <label className='block mb-6'>
+                <span className='block text-sm font-medium text-ink dark:text-white mb-1.5'>Message</span>
+                <textarea name='message' rows={6} placeholder='Tell me about the role or project…' required className={`${inputClass} resize-y`} />
+            </label>
 
-            <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-                className='text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo'>
-                I am always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out to me through any of the platforms below, and I will get back to you as soon as possible.
-            </motion.p>
+            {/* Honeypot field that Web3Forms uses to filter spam bots */}
+            <input type='checkbox' name='botcheck' className='hidden' tabIndex={-1} autoComplete='off' />
 
-            <motion.form
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.9 }}
-                className='max-w-2xl mx-auto' onSubmit={onSubmit}>
-                <div className='grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 mb-8'>
-                    <input type="text" placeholder=' Enter your name' required className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 dark:border-white/30 rounded-md bg-white dark:bg-dark-hover dark:text-white' name='name' />
-                    <input type="email" placeholder=' Enter your email' required className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 dark:border-white/30 rounded-md bg-white dark:bg-dark-hover dark:text-white' name='email' />
-                </div>
-
-                <textarea placeholder=' Enter your message' rows="6" required className='w-full p-4 outline-none border-[0.5px] border-gray-400 dark:border-white/30 rounded-md bg-white dark:bg-dark-hover dark:text-white mb-6' name='message'></textarea>
-
-                <button type="submit" className='py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-white dark:text-black dark:hover:bg-white/80'>Send Message <Image src={assets.right_arrow_white} alt="" className='w-4 dark:invert' /></button>
-
-                <p className='mt-4'>{result}</p>
-            </motion.form>
-        </motion.div>
+            <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
+                <button
+                    type='submit'
+                    disabled={status.state === 'sending'}
+                    className='group inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-ink text-white dark:bg-white dark:text-ink text-sm font-medium hover:-translate-y-0.5 hover:shadow-accent duration-300 disabled:opacity-60 disabled:pointer-events-none'
+                >
+                    {status.state === 'sending' ? 'Sending…' : 'Send message'}
+                    <IconArrowRight className='w-4 h-4 group-hover:translate-x-1 duration-300' />
+                </button>
+                <p role='status' aria-live='polite' className={`text-sm ${statusColor ?? ''}`}>{status.message}</p>
+            </div>
+        </form>
     )
 }
+
+const CopyEmail = () => {
+    const [copied, setCopied] = useState(false)
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(contactInfo.email)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+        } catch { }
+    }
+    return (
+        <button onClick={copy} aria-label='Copy email address' className='w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 dark:border-ink-line text-gray-600 dark:text-white/70 hover:text-ink dark:hover:text-white duration-300'>
+            {copied ? <IconCheck className='w-4 h-4' /> : <IconCopy className='w-4 h-4' />}
+        </button>
+    )
+}
+
+const Contact = () => (
+    <>
+        <PageHero eyebrow='Contact' title='Let’s talk about your next product'>
+            <p>Hiring for a Flutter or full-stack role, or need an app built? Send a message and I&apos;ll get back to you quickly.</p>
+        </PageHero>
+
+        <Section>
+            <div className='grid lg:grid-cols-[1fr_1.6fr] gap-10 items-start'>
+                <Reveal className='flex flex-col gap-6'>
+                    <div className={`${cardBase} p-6`}>
+                        <p className='text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 dark:text-white/50 mb-3'>Email</p>
+                        <div className='flex items-center justify-between gap-3'>
+                            <a href={`mailto:${contactInfo.email}`} className='inline-flex items-center gap-2 text-ink dark:text-white font-medium break-all hover:underline underline-offset-4'>
+                                <IconMail className='w-5 h-5 shrink-0' /> {contactInfo.email}
+                            </a>
+                            <CopyEmail />
+                        </div>
+                    </div>
+                    <div className={`${cardBase} p-6`}>
+                        <p className='text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 dark:text-white/50 mb-3'>Based in</p>
+                        <p className='inline-flex items-center gap-2 text-ink dark:text-white'><IconPin className='w-5 h-5' /> {profile.location}</p>
+                    </div>
+                    <div className={`${cardBase} p-6`}>
+                        <p className='text-xs font-semibold tracking-[0.15em] uppercase text-gray-500 dark:text-white/50 mb-3'>Find me online</p>
+                        <ul className='flex flex-col gap-2'>
+                            {socials.map(({ label, href, Icon }) => (
+                                <li key={label}>
+                                    <a href={href} target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-3 text-gray-700 dark:text-white/80 hover:text-ink dark:hover:text-white hover:translate-x-1 duration-300'>
+                                        <Icon className='w-4 h-4' /> {label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </Reveal>
+                <Reveal delay={0.1}><ContactForm /></Reveal>
+            </div>
+        </Section>
+    </>
+)
 
 export default Contact

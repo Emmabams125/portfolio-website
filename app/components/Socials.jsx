@@ -1,8 +1,10 @@
+'use client'
 import React, { useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 import Image from 'next/image'
-import { assets, socialLinks, tiktokVideos } from '@/assets/assets'
-import { motion } from 'framer-motion'
+import { assets } from '@/assets/assets'
+import { socialLinks, tiktokVideos } from '@/assets/data'
+import { Reveal, Section, SectionHeading } from './ui'
 
 const getTikTokId = (url) => {
     const match = url.match(/\/(?:video|photo)\/(\d+)/)
@@ -56,7 +58,7 @@ const EmbedCard = ({ url, widthClass, children }) => {
 
     return (
         <div
-            className={`shrink-0 snap-center leading-none ${widthClass} rounded-2xl overflow-hidden border-[0.5px] border-gray-400 dark:border-white/30`}
+            className={`shrink-0 snap-center leading-none ${widthClass} rounded-2xl overflow-hidden border border-gray-200 dark:border-ink-line`}
         >
             {showFallback ? (
                 <a
@@ -77,47 +79,17 @@ const EmbedCard = ({ url, widthClass, children }) => {
 
 const Socials = () => {
     return (
-        <motion.div
-            id='socials'
-            className='w-full px-[12%] py-10 scroll-mt-20'
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-        >
-            <motion.h4
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className='text-center mb-2 text-lg font-ovo'> Follow along</motion.h4>
-            <motion.h2
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className='text-center text-5xl font-ovo'>My Socials</motion.h2>
+        <Section id='socials' muted>
+            <SectionHeading eyebrow='Follow along' title='Build logs & dev life'>
+                I share what I&apos;m building, behind-the-scenes content and lessons from shipping apps on TikTok.
+            </SectionHeading>
 
-            <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-                className='text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo'>
-                I share build logs, dev life, and behind-the-scenes content on TikTok. Give me a follow to keep up with what I'm building.
-            </motion.p>
-
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0 }}
-                transition={{ duration: 0.6 }}
-            >
-                <div className='flex items-center justify-between mb-5'>
+            <Reveal>
+                <div className='flex items-center justify-between mb-6'>
                     <div className='flex items-center gap-3'>
-                        <Image src={assets.tiktok} alt='TikTok' className='w-9 h-9 rounded-lg' />
+                        <Image src={assets.tiktok} alt='' className='w-10 h-10 rounded-lg' />
                         <div>
-                            <h3 className='font-semibold text-gray-800 dark:text-white'>TikTok</h3>
+                            <h3 className='font-semibold text-ink dark:text-white leading-tight'>TikTok</h3>
                             <p className='text-sm text-gray-600 dark:text-white/70'>{socialLinks.tiktok.handle}</p>
                         </div>
                     </div>
@@ -125,7 +97,7 @@ const Socials = () => {
                         href={socialLinks.tiktok.url}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='text-sm border-[0.5px] border-gray-400 dark:border-white/30 rounded-full py-2 px-5 hover:bg-light-hover dark:hover:bg-dark-hover duration-500'
+                        className='text-sm font-medium border border-gray-300 dark:border-white/30 rounded-full py-2 px-5 text-ink dark:text-white hover:bg-accent hover:border-accent hover:text-ink duration-300'
                     >
                         Follow
                     </a>
@@ -145,13 +117,13 @@ const Socials = () => {
                         </EmbedCard>
                     ))}
                 </div>
-            </motion.div>
+            </Reveal>
 
             <Script
                 src='https://www.tiktok.com/embed.js'
                 strategy='afterInteractive'
             />
-        </motion.div>
+        </Section>
     )
 }
 

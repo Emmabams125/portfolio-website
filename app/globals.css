@@ -12,15 +12,48 @@
   --font-ovo: var(--font-ovo-family), ui-serif, Georgia, serif;
   --font-sans: var(--font-outfit);
 
-  --color-light-hover: #f5f5f5;
-  --color-dark-hover: #1a1a1a;
-  --color-dark-theme: #000000;
+  /* Brand: monochrome ink with a lime accent */
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #16161a;
+  --color-ink-line: #26262c;
+  --color-accent: #c6f432;
+  --color-accent-dark: #a8d61a;
+  --color-accent-ink: #3f5200; /* accent-family colour that is readable as text on white */
+  --color-light-hover: #f5f5f4;
+  --color-dark-hover: #1a1a1e;
+  --color-dark-theme: #0b0b0c;
 
-  --shadow-black: 4px 4px 0 #000;
-  --shadow-white: 4px 4px 0 #fff;
-
-  --grid-template-columns-auto: repeat(auto-fit, minmax(250px, 1fr));
+  /* Hard offset shadows for the card hover lift */
+  --shadow-black: 4px 4px 0 #0b0b0c;
+  --shadow-white: 4px 4px 0 #ffffff;
+  --shadow-accent: 4px 4px 0 #c6f432;
 }
+
 body {
   font-family: var(--font-outfit);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

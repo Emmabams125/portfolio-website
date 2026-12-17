@@ -1,55 +1,28 @@
-import { serviceData, assets } from '@/assets/assets'
-import Image from 'next/image'
+'use client'
 import React from 'react'
-import { motion } from 'framer-motion'
+import { services } from '@/assets/data'
+import { TopicIcon } from '@/assets/icons'
+import { Reveal, Section, SectionHeading, cardBase, cardHover } from './ui'
 
-const Services = () => {
-  return (
-    <motion.div
-      id='services'
-      className='w-full px-[12%] py-10 scroll-mt-20'
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1, delay: 0.2 }}
-    >
-      <motion.h4
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className='text-center mb-2 text-lg font-ovo'> What I offer</motion.h4>
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className='text-center text-5xl font-ovo'>My Services</motion.h2>
+const Services = () => (
+    <Section id='services' muted>
+        <SectionHeading eyebrow='What I do' title='From interface to API'>
+            I work across the whole product: the mobile or web client, the backend it talks to, and the design that ties them together.
+        </SectionHeading>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.7 }}
-        className='text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo'>
-        I offer a range of services to help bring your ideas to life. Whether you need a website, a mobile app, or a custom software solution, I'm here to assist you every step of the way.
-      </motion.p>
-
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-10'>
-        {serviceData.map(({ icon, title, description, link }, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 * index }}
-            className='min-w-0 border border-gray-400 dark:border-white/30 rounded-lg px-8 py-12 hover:shadow-black cursor-pointer hover:bg-light-hover hover:-translate-y-1 duration-500 dark:hover:bg-dark-hover dark:hover:shadow-white'>
-            <Image src={icon} alt='' className='w-10' />
-            <h3 className='text-lg my-4 text-gray-700 dark:text-white'>{title}</h3>
-            <p className='text-sm text-gray-600 leading-5 dark:text-white/70'>{description}</p>
-            <a href={link} className='flex items-center gap-2 text-sm mt-5'>
-              Read More <Image src={assets.right_arrow} alt='' className='w-4 dark:invert' />
-            </a>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
-  )
-}
+        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-6'>
+            {services.map(({ icon, title, tags, description }, index) => (
+                <Reveal key={title} delay={0.1 * index} className={`${cardBase} p-7 flex flex-col ${cardHover}`}>
+                    <span className='w-12 h-12 rounded-xl bg-accent text-ink flex items-center justify-center'>
+                        <TopicIcon name={icon} className='w-6 h-6' />
+                    </span>
+                    <h3 className='mt-5 text-lg font-semibold text-ink dark:text-white'>{title}</h3>
+                    <p className='mt-1 text-xs font-medium text-gray-500 dark:text-white/50'>{tags.join(', ')}</p>
+                    <p className='mt-3 text-sm text-gray-600 dark:text-white/70 leading-relaxed'>{description}</p>
+                </Reveal>
+            ))}
+        </div>
+    </Section>
+)
 
 export default Services
